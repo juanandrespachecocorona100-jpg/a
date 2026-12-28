@@ -1,0 +1,6 @@
+{
+  "name": "Isla Cero",
+  "description": "Juego 3D de supervivencia tras un accidente aéreo en una isla con agua, animales, peces, construcción de refugio e inventario.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

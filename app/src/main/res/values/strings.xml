@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Isla Cero</string>
+    <string name="game_tagline">Supervivencia 3D</string>
+    <string name="btn_play">JUGAR</string>
+    <string name="btn_continue">CONTINUAR</string>
+    <string name="btn_new_game">NUEVA PARTIDA</string>
+    <string name="btn_skip_intro">Saltar</string>
+    <string name="btn_jump">SALTAR</string>
+    <string name="btn_run">CORRER</string>
+    <string name="btn_attack">ATACAR</string>
+    <string name="btn_inventory">BOLSA</string>
+    <string name="btn_retry">REINTENTAR</string>
+    <string name="btn_close">Cerrar</string>
+    <string name="btn_use">Usar</string>
+    <string name="btn_equip">Equipar</string>
+    <string name="btn_equipped">Equipado</string>
+    <string name="btn_drop">Soltar</string>
+    <string name="btn_craft">Fabricar</string>
+    <string name="btn_build">Construir</string>
+    <string name="tab_items">Objetos</string>
+    <string name="tab_craft">Fabricar</string>
+    <string name="tab_shelter">Refugio</string>
+    <string name="label_health">Salud</string>
+    <string name="label_hunger">Hambre</string>
+    <string name="label_thirst">Sed</string>
+    <string name="label_stamina">Energía</string>
+    <string name="label_day">Día %1$d</string>
+    <string name="label_inventory_title">Inventario</string>
+    <string name="label_empty_inventory">Tu bolsa está vacía. Golpea árboles, rocas o restos del avión.</string>
+    <string name="crash_engine_warning">¡ALERTA! FALLA DE MOTOR</string>
+    <string name="crash_falling_warning">IMPACTO INMINENTE • AGÁRRATE</string>
+    <string name="crash_sole_survivor">Eres el único superviviente…</string>
+    <string name="game_over_title">Has caído</string>
+    <string name="game_over_subtitle">Sobreviviste %1$d día(s) en la isla.</string>
+    <string name="victory_title">¡Refugio Completado!</string>
+    <string name="victory_subtitle">Tienes un hogar seguro. Sigue explorando y sobreviviendo.</string>
+    <string name="cd_toggle_sound">Alternar sonido</string>
+    <string name="cd_open_inventory">Abrir inventario</string>
+    <string name="cd_close_inventory">Cerrar inventario</string>
+    <string name="cd_jump">Saltar</string>
+    <string name="cd_run">Correr</string>
+    <string name="cd_attack">Atacar o recolectar</string>
+    <string name="cd_joystick">Control de movimiento</string>
+    <string name="cd_skip_intro">Saltar cinemática</string>
+    <string name="cd_pause">Pausar juego</string>
+</resources>
