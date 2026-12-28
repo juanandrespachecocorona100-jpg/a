@@ -110,9 +110,9 @@ fun InventoryOverlay(
             shape = RoundedCornerShape(24.dp),
             border = BorderStroke(1.5.dp, OceanBorder),
             modifier = Modifier
-                .widthIn(max = 520.dp)
-                .fillMaxWidth(0.94f)
-                .fillMaxHeight(0.84f)
+                .widthIn(max = 720.dp)
+                .fillMaxWidth(0.92f)
+                .fillMaxHeight(0.90f)
                 .clickable(enabled = false) {}
                 .testTag("inventory_sheet")
         ) {

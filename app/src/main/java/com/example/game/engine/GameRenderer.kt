@@ -190,9 +190,9 @@ class GameRenderer(
         GLES20.glViewport(0, 0, width, height)
         val aspect = width.toFloat() / height.coerceAtLeast(1).toFloat()
         val fov = when {
-            aspect < 0.65f -> 78f
-            aspect < 0.85f -> 72f
-            else -> 60f
+            aspect < 0.75f -> 76f
+            aspect < 1.3f -> 68f
+            else -> 62f
         }
         Matrix.perspectiveM(projMatrix, 0, fov, aspect, 0.15f, 220f)
     }

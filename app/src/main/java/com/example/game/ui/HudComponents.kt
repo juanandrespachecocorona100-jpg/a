@@ -148,100 +148,108 @@ fun TitleOverlay(
             }
         }
 
-        Column(
+        Row(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .widthIn(max = 460.dp)
                 .fillMaxWidth()
-                .padding(horizontal = 28.dp, vertical = 44.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .padding(horizontal = 28.dp, vertical = 22.dp),
+            verticalAlignment = Alignment.Bottom,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Surface(
-                color = OceanPanel,
-                shape = RoundedCornerShape(50),
-                border = androidx.compose.foundation.BorderStroke(1.dp, SunSand.copy(alpha = 0.55f))
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Flight,
-                        contentDescription = null,
-                        tint = SunSand,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.game_tagline).uppercase(),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = SunSandLight,
-                        letterSpacing = 1.6.sp
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            Text(
-                text = stringResource(R.string.app_name).uppercase(),
-                style = MaterialTheme.typography.displayLarge,
-                color = WarmBone,
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                text = "Sobrevive al accidente aéreo. Recolecta recursos, pesca, caza y construye tu refugio.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MutedDrift,
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(28.dp))
-
-            Button(
-                onClick = if (hasSavedGame) onContinue else onPlay,
-                shape = RoundedCornerShape(16.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = SunSand,
-                    contentColor = CharcoalInk
-                ),
+            Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(54.dp)
-                    .testTag("play_button")
+                    .weight(1f)
+                    .padding(end = 24.dp),
+                horizontalAlignment = Alignment.Start
             ) {
-                Icon(
-                    imageVector = Icons.Filled.PlayArrow,
-                    contentDescription = null,
-                    modifier = Modifier.size(22.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
+                Surface(
+                    color = OceanPanel,
+                    shape = RoundedCornerShape(50),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, SunSand.copy(alpha = 0.55f))
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Flight,
+                            contentDescription = null,
+                            tint = SunSand,
+                            modifier = Modifier.size(15.dp)
+                        )
+                        Text(
+                            text = stringResource(R.string.game_tagline).uppercase(),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = SunSandLight,
+                            letterSpacing = 1.4.sp
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(6.dp))
+
                 Text(
-                    text = if (hasSavedGame) stringResource(R.string.btn_continue) else stringResource(R.string.btn_play),
-                    style = MaterialTheme.typography.labelLarge,
-                    fontSize = 18.sp
+                    text = stringResource(R.string.app_name).uppercase(),
+                    style = MaterialTheme.typography.displayLarge,
+                    color = WarmBone,
+                    fontSize = 46.sp
+                )
+
+                Text(
+                    text = "Sobrevive al accidente aéreo. Recolecta, pesca, caza y construye tu refugio.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MutedDrift,
+                    maxLines = 2
                 )
             }
 
-            if (hasSavedGame) {
-                Spacer(modifier = Modifier.height(10.dp))
-                OutlinedButton(
-                    onClick = onPlay,
-                    shape = RoundedCornerShape(16.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, OceanBorder),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = WarmBone),
+            Column(
+                modifier = Modifier.width(230.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalAlignment = Alignment.End
+            ) {
+                Button(
+                    onClick = if (hasSavedGame) onContinue else onPlay,
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = SunSand,
+                        contentColor = CharcoalInk
+                    ),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(48.dp)
-                        .testTag("new_game_button")
+                        .height(52.dp)
+                        .testTag("play_button")
                 ) {
-                    Text(
-                        text = stringResource(R.string.btn_new_game),
-                        style = MaterialTheme.typography.labelLarge
+                    Icon(
+                        imageVector = Icons.Filled.PlayArrow,
+                        contentDescription = null,
+                        modifier = Modifier.size(22.dp)
                     )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = if (hasSavedGame) stringResource(R.string.btn_continue) else stringResource(R.string.btn_play),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontSize = 18.sp
+                    )
+                }
+
+                if (hasSavedGame) {
+                    OutlinedButton(
+                        onClick = onPlay,
+                        shape = RoundedCornerShape(14.dp),
+                        border = androidx.compose.foundation.BorderStroke(1.dp, OceanBorder),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = WarmBone),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                            .testTag("new_game_button")
+                    ) {
+                        Text(
+                            text = stringResource(R.string.btn_new_game),
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                    }
                 }
             }
         }
@@ -265,7 +273,7 @@ fun CrashCinematicOverlay(
                 border = androidx.compose.foundation.BorderStroke(1.5.dp, WarmBone.copy(alpha = 0.65f)),
                 modifier = Modifier
                     .align(Alignment.TopCenter)
-                    .padding(top = 56.dp, start = 20.dp, end = 20.dp)
+                    .padding(top = 14.dp, start = 20.dp, end = 20.dp)
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
@@ -295,7 +303,7 @@ fun CrashCinematicOverlay(
                 shape = RoundedCornerShape(50),
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(bottom = 42.dp)
+                    .padding(bottom = 14.dp)
             ) {
                 Text(
                     text = "Desliza para mirar la cabina",
@@ -359,116 +367,110 @@ fun TopSurvivalHud(
     onToggleSound: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
+    Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+            .padding(horizontal = 14.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+        // Left: Vitals glass strip
+        Surface(
+            color = OceanGlass,
+            shape = RoundedCornerShape(14.dp),
+            border = androidx.compose.foundation.BorderStroke(1.dp, OceanBorder)
         ) {
-            // Vitals glass strip
-            Surface(
-                color = OceanGlass,
-                shape = RoundedCornerShape(14.dp),
-                border = androidx.compose.foundation.BorderStroke(1.dp, OceanBorder)
-            ) {
-                Row(
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 7.dp),
-                    horizontalArrangement = Arrangement.spacedBy(7.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    VitalPill(Icons.Filled.Favorite, state.health / 100f, SignalCoral, "Salud")
-                    VitalPill(Icons.Filled.Restaurant, state.hunger / 100f, SunSand, "Hambre")
-                    VitalPill(Icons.Filled.WaterDrop, state.thirst / 100f, LagoonCyan, "Sed")
-                    VitalPill(Icons.Filled.Bolt, state.stamina / 100f, JungleEmerald, "Energía")
-                }
-            }
-
             Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                // Day / Time chip
-                Surface(
-                    color = OceanGlass,
-                    shape = RoundedCornerShape(12.dp),
-                    border = androidx.compose.foundation.BorderStroke(1.dp, OceanBorder)
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Icon(
-                            imageVector = if (state.isDaylight) Icons.Filled.WbSunny else Icons.Filled.NightlightRound,
-                            contentDescription = null,
-                            tint = if (state.isDaylight) SunSand else LagoonCyan,
-                            modifier = Modifier.size(15.dp)
-                        )
-                        Text(
-                            text = "D${state.dayCount}",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = WarmBone
-                        )
-                    }
-                }
-
-                // Sound mute button (48dp touch target)
-                IconButton(
-                    onClick = onToggleSound,
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(OceanGlass)
-                        .border(1.dp, OceanBorder, CircleShape)
-                        .testTag("hud_sound_toggle")
-                ) {
-                    Icon(
-                        imageVector = if (state.isSoundMuted) Icons.Filled.VolumeOff else Icons.Filled.VolumeUp,
-                        contentDescription = stringResource(R.string.cd_toggle_sound),
-                        tint = WarmBone,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
+                VitalPill(Icons.Filled.Favorite, state.health / 100f, SignalCoral, "Salud")
+                VitalPill(Icons.Filled.Restaurant, state.hunger / 100f, SunSand, "Hambre")
+                VitalPill(Icons.Filled.WaterDrop, state.thirst / 100f, LagoonCyan, "Sed")
+                VitalPill(Icons.Filled.Bolt, state.stamina / 100f, JungleEmerald, "Energía")
             }
         }
 
-        // Objective tracker chip (concise, unobtrusive)
-        if (state.objectiveTitle.isNotEmpty()) {
+        // Right: Objective chip + Day chip + Mute button on the same crisp horizontal line
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            if (state.objectiveTitle.isNotEmpty()) {
+                Surface(
+                    color = OceanPanel,
+                    shape = RoundedCornerShape(12.dp),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, SunSand.copy(alpha = 0.4f)),
+                    modifier = Modifier.widthIn(max = 260.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (state.shelterStage >= 3) Icons.Filled.CheckCircle else Icons.Filled.Cabin,
+                            contentDescription = null,
+                            tint = if (state.shelterStage >= 3) JungleEmerald else SunSand,
+                            modifier = Modifier.size(15.dp)
+                        )
+                        Text(
+                            text = state.objectiveTitle,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = WarmBone,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f, fill = false)
+                        )
+                        Text(
+                            text = state.objectiveProgress,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = SunSandLight,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+
             Surface(
-                color = OceanPanel,
+                color = OceanGlass,
                 shape = RoundedCornerShape(12.dp),
-                border = androidx.compose.foundation.BorderStroke(1.dp, SunSand.copy(alpha = 0.4f))
+                border = androidx.compose.foundation.BorderStroke(1.dp, OceanBorder)
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Icon(
-                        imageVector = if (state.shelterStage >= 3) Icons.Filled.CheckCircle else Icons.Filled.Cabin,
+                        imageVector = if (state.isDaylight) Icons.Filled.WbSunny else Icons.Filled.NightlightRound,
                         contentDescription = null,
-                        tint = if (state.shelterStage >= 3) JungleEmerald else SunSand,
-                        modifier = Modifier.size(16.dp)
+                        tint = if (state.isDaylight) SunSand else LagoonCyan,
+                        modifier = Modifier.size(15.dp)
                     )
                     Text(
-                        text = state.objectiveTitle,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = WarmBone,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
-                    Text(
-                        text = state.objectiveProgress,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = SunSandLight,
-                        fontWeight = FontWeight.Bold
+                        text = "D${state.dayCount}",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = WarmBone
                     )
                 }
+            }
+
+            IconButton(
+                onClick = onToggleSound,
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(OceanGlass)
+                    .border(1.dp, OceanBorder, CircleShape)
+                    .testTag("hud_sound_toggle")
+            ) {
+                Icon(
+                    imageVector = if (state.isSoundMuted) Icons.Filled.VolumeOff else Icons.Filled.VolumeUp,
+                    contentDescription = stringResource(R.string.cd_toggle_sound),
+                    tint = WarmBone,
+                    modifier = Modifier.size(20.dp)
+                )
             }
         }
     }
@@ -494,7 +496,7 @@ private fun VitalPill(
         )
         Box(
             modifier = Modifier
-                .width(26.dp)
+                .width(38.dp)
                 .height(6.dp)
                 .clip(RoundedCornerShape(50))
                 .background(Color.White.copy(alpha = 0.16f))

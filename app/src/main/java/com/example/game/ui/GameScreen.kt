@@ -161,22 +161,22 @@ fun GameScreen() {
             }
 
             GamePhase.PLAYING -> {
-                // Top vitals, day/time, sound toggle, objective
+                // Single compact top HUD row respecting notch/camera cutouts
                 TopSurvivalHud(
                     state = hudState,
                     onToggleSound = { gameEngine.toggleSound() },
                     modifier = Modifier
                         .align(Alignment.TopCenter)
-                        .statusBarsPadding()
+                        .windowInsetsPadding(WindowInsets.safeDrawing)
                 )
 
-                // Floating resource/event notifications
+                // Floating resource/event notifications below top bar
                 NotificationStack(
                     notifications = hudState.notifications,
                     modifier = Modifier
                         .align(Alignment.TopCenter)
-                        .statusBarsPadding()
-                        .padding(top = 104.dp)
+                        .windowInsetsPadding(WindowInsets.safeDrawing)
+                        .padding(top = 56.dp)
                 )
 
                 // Center Crosshair & Aim Target HP indicator
@@ -189,15 +189,15 @@ fun GameScreen() {
                     )
                 }
 
-                // Dynamic Context Action Pill (Drink water, Loot crate, Build shelter, Cook)
+                // Dynamic Context Action Pill centered at bottom between joystick & buttons
                 if (!hudState.isInventoryOpen && hudState.contextPrompt != null) {
                     ContextActionButton(
                         prompt = hudState.contextPrompt!!,
                         onClick = { gameEngine.triggerContextAction() },
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
-                            .navigationBarsPadding()
-                            .padding(bottom = 176.dp)
+                            .windowInsetsPadding(WindowInsets.safeDrawing)
+                            .padding(bottom = 20.dp)
                     )
                 }
 
@@ -210,8 +210,8 @@ fun GameScreen() {
                         },
                         modifier = Modifier
                             .align(Alignment.BottomStart)
-                            .navigationBarsPadding()
-                            .padding(start = 20.dp, bottom = 26.dp)
+                            .windowInsetsPadding(WindowInsets.safeDrawing)
+                            .padding(start = 18.dp, bottom = 14.dp)
                     )
                 }
 
@@ -230,8 +230,8 @@ fun GameScreen() {
                         onOpenInventory = { gameEngine.updateInventoryOpen(true) },
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
-                            .navigationBarsPadding()
-                            .padding(end = 18.dp, bottom = 24.dp)
+                            .windowInsetsPadding(WindowInsets.safeDrawing)
+                            .padding(end = 18.dp, bottom = 14.dp)
                     )
                 }
 
